@@ -1,0 +1,11 @@
+{
+  "name": "sri-rahula-college-sms",
+  "version": "1.0.0",
+  "description": "School Management System for Sri Rahula College",
+  "scripts": {
+    "start": "npx http-server -p 3000 ."
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

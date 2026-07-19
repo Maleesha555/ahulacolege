@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sri Rahula College - School Management System</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ================= AUTHENTICATION OVERLAY ================= -->
+  <div id="login-overlay" class="login-overlay">
+    <div class="login-card">
+      <div class="login-header">
+        <div class="logo-circle">
+          <svg viewBox="0 0 24 24" class="login-logo-svg">
+            <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/>
+            <path d="M19 12.38v3.24c0 .79-.53 1.48-1.3 1.69l-5 1.36a2.03 2.03 0 0 1-1.4 0l-5-1.36A1.73 1.73 0 0 1 5 15.62v-3.24l7 3.82 7-3.82z"/>
+          </svg>
+        </div>
+        <h2>Sri Rahula College</h2>
+        <p>School Management System Portal</p>
+      </div>
+      <form id="login-form">
+        <div class="form-group">
+          <label for="username">Admin Username</label>
+          <div class="input-wrapper">
+            <svg viewBox="0 0 24 24" class="input-icon"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+            <input type="text" id="username" placeholder="Enter username" required value="admin">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="input-wrapper">
+            <svg viewBox="0 0 24 24" class="input-icon"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
+            <input type="password" id="password" placeholder="Enter password" required value="admin123">
+          </div>
+        </div>
+        <div id="login-error" class="error-msg"></div>
+        <button type="submit" class="btn btn-primary btn-block">Sign In to Dashboard</button>
+      </form>
+      <div class="login-footer">
+        <p>&copy; 2026 Sri Rahula College. All Rights Reserved.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MAIN APPLICATION WRAPPER ================= -->
+  <div id="app-wrapper" class="app-wrapper hidden">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <svg viewBox="0 0 24 24" class="logo-svg">
+            <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/>
+            <path d="M19 12.38v3.24c0 .79-.53 1.48-1.3 1.69l-5 1.36a2.03 2.03 0 0 1-1.4 0l-5-1.36A1.73 1.73 0 0 1 5 15.62v-3.24l7 3.82 7-3.82z"/>
+          </svg>
+        </div>
+        <div class="sidebar-title-wrapper">
+          <h1 class="sidebar-title">SRI RAHULA</h1>
+          <span class="sidebar-subtitle">College Portal</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <ul>
+          <li>
+            <a href="#" class="nav-link active" data-target="dashboard-view">
+              <svg viewBox="0 0 24 24" class="nav-icon"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-9 14H5v-5h5v5zm0-7H5V5h5v5zm9 7h-5v-5h5v5zm0-7h-5V5h5v5z"/></svg>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-link" data-target="students-view">
+              <svg viewBox="0 0 24 24" class="nav-icon"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 8 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+              <span>Student Registry</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-link" data-target="marks-view">
+              <svg viewBox="0 0 24 24" class="nav-icon"><path d="M5 19h14V5H5v14zm4-6h2v4H9v-4zm4-4h2v8h-2V9zm4 2h2v6h-2v-6zM3 5c0-1.1.9-2 2-2h14c1.1 0 2 .9 2 2v14c0 1.1-.9 2-2 2H5c-1.1 0-2-.9-2-2V5z"/></svg>
+              <span>Exam Marks</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-link" data-target="promotions-view">
+              <svg viewBox="0 0 24 24" class="nav-icon"><path d="M12 5.83L15.17 9l1.41-1.41L12 3 7.41 7.59 8.83 9 12 5.83zm0 12.34L8.83 15l-1.41 1.41L12 21l4.59-4.59-1.43-1.41L12 18.17z"/></svg>
+              <span>Promotions</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="admin-badge">
+          <div class="admin-avatar">A</div>
+          <div class="admin-details">
+            <span class="admin-name">Administrator</span>
+            <span class="admin-role">Portal Control</span>
+          </div>
+        </div>
+        <button id="logout-btn" class="btn btn-logout btn-block">
+          <svg viewBox="0 0 24 24" class="btn-icon"><path d="M10.09 15.59L11.5 17l5-5-5-5-1.41 1.41L12.67 11H3v2h9.67l-2.58 2.59zM19 3H5c-1.11 0-2 .9-2 2v4h2V5h14v14H5v-4H3v4c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/></svg>
+          <span>Sign Out</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Top header bar -->
+      <header class="content-header">
+        <div class="header-breadcrumb">
+          <span class="parent-bc">Sri Rahula College</span>
+          <span class="separator">/</span>
+          <span id="current-view-title" class="child-bc">Dashboard</span>
+        </div>
+        <div class="header-actions">
+          <span id="system-time" class="system-time">Loading...</span>
+          <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle Theme">
+            <svg viewBox="0 0 24 24" class="theme-icon light-icon"><path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58c-.39-.39-1.03-.39-1.41 0s-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37c-.39-.39-1.03-.39-1.41 0s-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41l-1.06-1.06zm1.06-10.96c-.39-.39-1.02-.39-1.41 0L16.95 7.05c-.39.39-.39 1.02 0 1.41s1.02.39 1.41 0l1.06-1.06c.39-.38.39-1.02 0-1.41zm-12.37 12.37c-.39-.39-1.02-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.02 0 1.41s1.02.39 1.41 0l1.06-1.06c.38-.39.38-1.02 0-1.41z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- VIEW: DASHBOARD -->
+      <section id="dashboard-view" class="view-section active-view">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon-wrapper green">
+              <svg viewBox="0 0 24 24" class="stat-icon"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+            </div>
+            <div class="stat-info">
+              <h3>Total Active Students</h3>
+              <p id="stat-active-students" class="stat-value">0</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon-wrapper blue">
+              <svg viewBox="0 0 24 24" class="stat-icon"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/></svg>
+            </div>
+            <div class="stat-info">
+              <h3>Grade 6 - 11 Active</h3>
+              <p id="stat-junior-students" class="stat-value">0</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon-wrapper orange">
+              <svg viewBox="0 0 24 24" class="stat-icon"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/></svg>
+            </div>
+            <div class="stat-info">
+              <h3>Grade 12 - 13 Active</h3>
+              <p id="stat-senior-students" class="stat-value">0</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Grade breakdown details -->
+        <div class="dashboard-details-grid">
+          <div class="card grid-span-2">
+            <div class="card-header">
+              <h2>Student Enrollment by Grade</h2>
+            </div>
+            <div class="card-body">
+              <div class="chart-container">
+                <!-- Custom SVG Bar Chart -->
+                <svg id="enrollment-chart" viewBox="0 0 600 250" class="bar-chart-svg"></svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>Quick Actions</h2>
+            </div>
+            <div class="card-body quick-actions-body">
+              <button class="btn btn-primary btn-icon-text" onclick="showModal('register-modal')">
+                <svg viewBox="0 0 24 24" class="btn-icon"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+                <span>Register New Student</span>
+              </button>
+              <button class="btn btn-secondary btn-icon-text" data-nav="marks-view">
+                <svg viewBox="0 0 24 24" class="btn-icon"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+                <span>Enter Exam Marks</span>
+              </button>
+              <button class="btn btn-accent btn-icon-text" data-nav="promotions-view">
+                <svg viewBox="0 0 24 24" class="btn-icon"><path d="M12 5.83L15.17 9l1.41-1.41L12 3 7.41 7.59 8.83 9 12 5.83zm0 12.34L8.83 15l-1.41 1.41L12 21l4.59-4.59-1.43-1.41L12 18.17z"/></svg>
+                <span>Manage Promotions</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: STUDENT REGISTRY -->
+      <section id="students-view" class="view-section">
+        <div class="view-header-row">
+          <div class="filters-panel">
+            <input type="text" id="student-search-input" placeholder="Search by name or ID..." class="search-input">
+            <select id="student-filter-grade" class="filter-select">
+              <option value="all">All Grades</option>
+              <option value="6">Grade 6</option>
+              <option value="7">Grade 7</option>
+              <option value="8">Grade 8</option>
+              <option value="9">Grade 9</option>
+              <option value="10">Grade 10</option>
+              <option value="11">Grade 11</option>
+              <option value="12 Art">Grade 12 Art</option>
+              <option value="12 Commerce">Grade 12 Commerce</option>
+              <option value="13 Art">Grade 13 Art</option>
+              <option value="13 Commerce">Grade 13 Commerce</option>
+              <option value="Graduated">Graduated (Alumni)</option>
+            </select>
+            <select id="student-filter-status" class="filter-select">
+              <option value="all">All Statuses</option>
+              <option value="Active">Active</option>
+              <option value="Left">Left School</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" onclick="showModal('register-modal')">
+            <svg viewBox="0 0 24 24" class="btn-icon"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+            <span>Add Student</span>
+          </button>
+        </div>
+
+        <div class="card table-card">
+          <div class="table-responsive">
+            <table class="students-table" id="students-table">
+              <thead>
+                <tr>
+                  <th>Admission ID</th>
+                  <th>Full Name</th>
+                  <th>Grade / Stream</th>
+                  <th>Admission Date</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="students-list-body">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+          <div id="no-students-placeholder" class="no-data-placeholder hidden">
+            <svg viewBox="0 0 24 24" class="placeholder-icon"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+            <p>No students found matching filters.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: SUBJECTS CONFIG -->
+      <section id="subjects-view" class="view-section">
+        <div class="info-alert">
+          <svg viewBox="0 0 24 24" class="info-alert-icon"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+          <p>These subjects are default for marks calculation. Editing a subject will update the subject's name in future marks entry. Changing configuration will not delete old grades already recorded.</p>
+        </div>
+
+        <div class="subjects-grid">
+          <!-- Grade 6-9 Subjects -->
+          <div class="card">
+            <div class="card-header bg-gold">
+              <h2>Grade 6 - 9 Subjects (12 Subjects)</h2>
+            </div>
+            <div class="card-body">
+              <div class="subjects-list-editor" id="subjects-list-6-9">
+                <!-- Dynamically Populated -->
+              </div>
+              <button class="btn btn-secondary btn-sm" onclick="addSubjectInput('6-9')">+ Add Subject</button>
+              <div class="card-actions-row">
+                <button class="btn btn-primary" onclick="saveSubjects('6-9')">Save Changes</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Grade 10-11 Subjects (6 Main + Buckets) -->
+          <div class="card">
+            <div class="card-header bg-blue">
+              <h2>Grade 10 - 11 Main Subjects (6 Subjects)</h2>
+            </div>
+            <div class="card-body">
+              <div class="subjects-list-editor" id="subjects-list-10-11-main">
+                <!-- Dynamically Populated -->
+              </div>
+              <button class="btn btn-secondary btn-sm" onclick="addSubjectInput('10-11-main')">+ Add Main Subject</button>
+              <div class="card-actions-row">
+                <button class="btn btn-primary" onclick="saveSubjects('10-11-main')">Save Main Subjects</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Grade 10-11 Bucket Subjects -->
+          <div class="card grid-span-2">
+            <div class="card-header bg-accent">
+              <h2>Grade 10 - 11 Bucket Groups</h2>
+            </div>
+            <div class="card-body buckets-editor-container">
+              <div class="bucket-columns">
+                <div class="bucket-col">
+                  <h3>Bucket 1 (Group I)</h3>
+                  <div class="subjects-list-editor" id="subjects-list-bucket-1"></div>
+                  <button class="btn btn-secondary btn-sm" onclick="addBucketOptionInput(1)">+ Add Option</button>
+                </div>
+                <div class="bucket-col">
+                  <h3>Bucket 2 (Group II)</h3>
+                  <div class="subjects-list-editor" id="subjects-list-bucket-2"></div>
+                  <button class="btn btn-secondary btn-sm" onclick="addBucketOptionInput(2)">+ Add Option</button>
+                </div>
+                <div class="bucket-col">
+                  <h3>Bucket 3 (Group III)</h3>
+                  <div class="subjects-list-editor" id="subjects-list-bucket-3"></div>
+                  <button class="btn btn-secondary btn-sm" onclick="addBucketOptionInput(3)">+ Add Option</button>
+                </div>
+              </div>
+              <div class="card-actions-row">
+                <button class="btn btn-primary" onclick="saveBucketSubjects()">Save Bucket Lists</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Grade 12-13 Stream Subjects -->
+          <div class="card">
+            <div class="card-header bg-dark">
+              <h2>Grade 12 - 13: Art Stream Subjects</h2>
+            </div>
+            <div class="card-body">
+              <div class="subjects-list-editor" id="subjects-list-12-13-art">
+                <!-- Dynamically Populated -->
+              </div>
+              <button class="btn btn-secondary btn-sm" onclick="addSubjectInput('12-13-Art')">+ Add Subject</button>
+              <div class="card-actions-row">
+                <button class="btn btn-primary" onclick="saveSubjects('12-13-Art')">Save Art Subjects</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header bg-dark">
+              <h2>Grade 12 - 13: Commerce Stream Subjects</h2>
+            </div>
+            <div class="card-body">
+              <div class="subjects-list-editor" id="subjects-list-12-13-commerce">
+                <!-- Dynamically Populated -->
+              </div>
+              <button class="btn btn-secondary btn-sm" onclick="addSubjectInput('12-13-Commerce')">+ Add Subject</button>
+              <div class="card-actions-row">
+                <button class="btn btn-primary" onclick="saveSubjects('12-13-Commerce')">Save Commerce Subjects</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: EXAM MARKS -->
+      <section id="marks-view" class="view-section">
+        <!-- Filtering Panel -->
+        <div class="filter-card card">
+          <div class="card-body filter-form-row">
+            <div class="form-group flex-1">
+              <label for="marks-filter-year">Academic Year</label>
+              <select id="marks-filter-year" class="form-control">
+                <option value="2026">2026</option>
+                <option value="2025">2025</option>
+                <option value="2027">2027</option>
+              </select>
+            </div>
+            <div class="form-group flex-1">
+              <label for="marks-filter-term">Term</label>
+              <select id="marks-filter-term" class="form-control">
+                <option value="1st Term">1st Term</option>
+                <option value="2nd Term">2nd Term</option>
+                <option value="3rd Term">3rd Term</option>
+              </select>
+            </div>
+            <div class="form-group flex-1">
+              <label for="marks-filter-grade">Grade / Class</label>
+              <select id="marks-filter-grade" class="form-control">
+                <option value="6">Grade 6</option>
+                <option value="7">Grade 7</option>
+                <option value="8">Grade 8</option>
+                <option value="9">Grade 9</option>
+                <option value="10">Grade 10</option>
+                <option value="11">Grade 11</option>
+                <option value="12 Art">Grade 12 Art</option>
+                <option value="12 Commerce">Grade 12 Commerce</option>
+                <option value="13 Art">Grade 13 Art</option>
+                <option value="13 Commerce">Grade 13 Commerce</option>
+              </select>
+            </div>
+            <div class="form-group align-self-end">
+              <button id="load-marks-btn" class="btn btn-primary">Load & View Rankings</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="marks-management-grid">
+          <!-- Marks Entry List -->
+          <div class="card grid-span-2">
+            <div class="card-header justify-between">
+              <h2>Marks Sheet & Class Rankings</h2>
+              <div class="card-header-actions">
+                <button id="enter-marks-btn" class="btn btn-accent btn-sm" disabled>
+                  <span>+ Enter/Edit Marks</span>
+                </button>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="table-responsive">
+                <table class="marks-table" id="rankings-table">
+                  <thead>
+                    <tr id="rankings-table-header">
+                      <th>Rank</th>
+                      <th>Admission ID</th>
+                      <th>Student Name</th>
+                      <!-- Subject Headers populated dynamically -->
+                      <th>Total</th>
+                      <th>Average</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="rankings-table-body">
+                    <tr>
+                      <td colspan="6" class="text-center py-4">Click "Load & View Rankings" to view data.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Selection details & Performance insights -->
+          <div class="card">
+            <div class="card-header">
+              <h2>Class Performance Summary</h2>
+            </div>
+            <div class="card-body">
+              <div id="class-stats-panel" class="class-stats-panel empty">
+                <p class="placeholder-text">Please load a class to see statistical distributions.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: PROMOTIONS -->
+      <section id="promotions-view" class="view-section">
+        <div class="info-alert">
+          <svg viewBox="0 0 24 24" class="info-alert-icon"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+          <p>
+            Promotions should be run at the end of each academic year. Promoting moves active students to the next grade class. 
+            <strong>Grade 11 students</strong> must be assigned to either the **Art** or **Commerce** stream during promotion. 
+            <strong>Grade 13 students</strong> will be set to **Graduated (Alumni)** status.
+          </p>
+        </div>
+
+        <div class="promotion-settings-card card">
+          <div class="card-body filter-form-row">
+            <div class="form-group flex-1">
+              <label for="promotion-source-grade">Source Grade</label>
+              <select id="promotion-source-grade" class="form-control">
+                <option value="6">Grade 6</option>
+                <option value="7">Grade 7</option>
+                <option value="8">Grade 8</option>
+                <option value="9">Grade 9</option>
+                <option value="10">Grade 10</option>
+                <option value="11">Grade 11 (Requires Stream Stream Allocation)</option>
+                <option value="12 Art">Grade 12 Art</option>
+                <option value="12 Commerce">Grade 12 Commerce</option>
+                <option value="13 Art">Grade 13 Art</option>
+                <option value="13 Commerce">Grade 13 Commerce</option>
+              </select>
+            </div>
+            <div class="form-group flex-1 justify-center align-self-end text-center promotion-arrow-indicator">
+              <svg viewBox="0 0 24 24" class="promo-arrow-icon"><path d="M16.01 11H4v2h12.01v3L20 12l-3.99-4v3z"/></svg>
+            </div>
+            <div class="form-group flex-1">
+              <label>Target Class/Status</label>
+              <div id="promotion-target-display" class="promotion-target-badge">-</div>
+            </div>
+            <div class="form-group align-self-end">
+              <button id="load-promotion-list-btn" class="btn btn-primary">Load Eligible Students</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header justify-between">
+            <h2>Select Students for Promotion</h2>
+            <div class="card-header-actions">
+              <button id="select-all-promo" class="btn btn-secondary btn-sm">Select All</button>
+              <button id="deselect-all-promo" class="btn btn-secondary btn-sm">Deselect All</button>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="table-responsive">
+              <table class="promo-table">
+                <thead>
+                  <tr>
+                    <th width="50">Select</th>
+                    <th>Admission ID</th>
+                    <th>Student Name</th>
+                    <th>Current Grade</th>
+                    <th>Action Details</th>
+                  </tr>
+                </thead>
+                <tbody id="promo-list-body">
+                  <tr>
+                    <td colspan="5" class="text-center py-4">Please select a Source Grade and click "Load Eligible Students".</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="card-actions-row justify-end mt-4">
+              <button id="execute-promotion-btn" class="btn btn-accent" disabled>Promote Selected Students</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+
+  <!-- ==================================== MODALS ==================================== -->
+
+  <!-- Modal: Student Registration / Edit -->
+  <div id="register-modal" class="modal-overlay">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h2 id="modal-title">Register New Student</h2>
+        <button class="modal-close-btn" onclick="closeModal('register-modal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="student-reg-form">
+          <input type="hidden" id="student-edit-id">
+          
+          <div class="form-group">
+            <label for="reg-admission-id">Admission Number / ID *</label>
+            <input type="text" id="reg-admission-id" class="form-control" required placeholder="e.g. SR-2026-0001">
+          </div>
+          
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="reg-full-name">Full Name *</label>
+              <input type="text" id="reg-full-name" class="form-control" required placeholder="e.g. Rahul Silva">
+            </div>
+            <div class="form-group">
+              <label for="reg-dob">Date of Birth *</label>
+              <input type="date" id="reg-dob" class="form-control" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-address">Home Address *</label>
+            <textarea id="reg-address" class="form-control rows-2" required placeholder="e.g. 123, Galle Road, Colombo 3"></textarea>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="reg-guardian-name">Guardian's Full Name *</label>
+              <input type="text" id="reg-guardian-name" class="form-control" required placeholder="e.g. S. Silva">
+            </div>
+            <div class="form-group">
+              <label for="reg-guardian-contact">Guardian's Contact/Details *</label>
+              <input type="text" id="reg-guardian-contact" class="form-control" required placeholder="e.g. 0771234567">
+            </div>
+          </div>
+
+          <div class="form-grid-3">
+            <div class="form-group">
+              <label for="reg-admission-date">Date of Admission *</label>
+              <input type="date" id="reg-admission-date" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label for="reg-grade">Assign Grade *</label>
+              <select id="reg-grade" class="form-control" required>
+                <option value="6">Grade 6</option>
+                <option value="7">Grade 7</option>
+                <option value="8">Grade 8</option>
+                <option value="9">Grade 9</option>
+                <option value="10">Grade 10</option>
+                <option value="11">Grade 11</option>
+                <option value="12 Art">Grade 12 Art</option>
+                <option value="12 Commerce">Grade 12 Commerce</option>
+                <option value="13 Art">Grade 13 Art</option>
+                <option value="13 Commerce">Grade 13 Commerce</option>
+              </select>
+            </div>
+            <div class="form-group" id="reg-status-wrapper">
+              <label for="reg-status">Student Status</label>
+              <select id="reg-status" class="form-control">
+                <option value="Active">Active</option>
+                <option value="Left">Left School</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Grade 10-11 Bucket Choice (Hidden/Shown dynamically) -->
+          <div id="reg-buckets-row" class="reg-buckets-row hidden">
+            <h3>Select Bucket Subjects</h3>
+            <div class="form-grid-3">
+              <div class="form-group">
+                <label for="reg-bucket-1">Bucket 1 (Group I)</label>
+                <select id="reg-bucket-1" class="form-control"></select>
+              </div>
+              <div class="form-group">
+                <label for="reg-bucket-2">Bucket 2 (Group II)</label>
+                <select id="reg-bucket-2" class="form-control"></select>
+              </div>
+              <div class="form-group">
+                <label for="reg-bucket-3">Bucket 3 (Group III)</label>
+                <select id="reg-bucket-3" class="form-control"></select>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group hidden" id="leaving-date-wrapper">
+            <label for="reg-leaving-date">Leaving Date</label>
+            <input type="date" id="reg-leaving-date" class="form-control">
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" onclick="closeModal('register-modal')">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Student</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Enter Marks Form -->
+  <div id="marks-entry-modal" class="modal-overlay">
+    <div class="modal-container modal-lg">
+      <div class="modal-header">
+        <h2 id="marks-modal-title">Enter/Edit Marks</h2>
+        <div class="header-action-buttons">
+          <button id="marks-edit-buckets-btn" class="btn btn-secondary btn-sm hidden" onclick="openBucketSelection()">🪣 Change Bucket Subjects</button>
+          <button class="modal-close-btn" onclick="closeModal('marks-entry-modal')">&times;</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div class="marks-student-meta">
+          <div><strong>Student:</strong> <span id="marks-meta-name">-</span></div>
+          <div><strong>Admission ID:</strong> <span id="marks-meta-id">-</span></div>
+          <div><strong>Grade/Class:</strong> <span id="marks-meta-grade">-</span></div>
+          <div><strong>Year/Term:</strong> <span id="marks-meta-term">-</span></div>
+        </div>
+
+        <form id="marks-entry-form">
+          <input type="hidden" id="marks-student-id">
+          
+          <div id="subjects-input-grid" class="subjects-input-grid">
+            <!-- Dynamically populated based on student grade & buckets -->
+          </div>
+
+          <div class="marks-totals-summary">
+            <div>Total Marks: <span id="marks-sum-total" class="sum-val">0</span></div>
+            <div>Average Marks: <span id="marks-sum-average" class="sum-val">0.00%</span></div>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" onclick="closeModal('marks-entry-modal')">Cancel</button>
+            <button type="submit" class="btn btn-accent">Save Marks</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: View Student Details / Report Card -->
+  <div id="profile-modal" class="modal-overlay">
+    <div class="modal-container modal-lg">
+      <div class="modal-header print-hidden">
+        <h2>Student Report & Performance Profile</h2>
+        <div class="header-action-buttons">
+          <button class="btn btn-secondary btn-sm btn-print" onclick="window.print()">
+            <svg viewBox="0 0 24 24" class="btn-icon"><path d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z"/></svg>
+            <span>Print Report Card</span>
+          </button>
+          <button class="modal-close-btn" onclick="closeModal('profile-modal')">&times;</button>
+        </div>
+      </div>
+      <div class="modal-body printable-area" id="printable-profile-content">
+        <!-- Dynamically rendered student info sheet -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Stream Selector Popup (Used during promotions for grade 11 students) -->
+  <div id="stream-selection-modal" class="modal-overlay">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h2>Stream Assignment (Grade 11 -> 12)</h2>
+      </div>
+      <div class="modal-body">
+        <p>You are promoting Grade 11 students to Grade 12. Please assign each student's A/L educational stream:</p>
+        
+        <div id="student-stream-picker-list" class="student-stream-picker-list">
+          <!-- Dynamically populated stream assignment rows -->
+        </div>
+
+        <div class="modal-footer">
+          <button class="btn btn-secondary" onclick="closeModal('stream-selection-modal')">Cancel Promotion</button>
+          <button id="confirm-stream-promo-btn" class="btn btn-primary">Confirm & Promote</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Optional Subject Selection (for Grades 10/11 and A/L streams) -->
+  <div id="bucket-selection-modal" class="modal-overlay">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h2 id="subject-selection-title">Select Optional Subjects</h2>
+        <button class="modal-close-btn" onclick="closeModal('bucket-selection-modal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="subject-selection-description" style="color: var(--text-muted); margin-bottom: 1rem;">Choose the optional or bucket subjects for this student. These will be added to the marks entry form.</p>
+        <div id="subject-selection-options-grid" class="form-grid-3"></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('bucket-selection-modal')">Cancel</button>
+          <button type="button" class="btn btn-primary" onclick="applyBucketSelection()">Apply & Continue</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main JavaScript File -->
+  <script src="app.js"></script>
+</body>
+</html>
